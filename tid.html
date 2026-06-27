@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Timer</title>
+  <style>
+    body {
+      background: black;
+      color: lime;
+      font-family: monospace;
+      text-align: center;
+      margin-top: 100px;
+    }
+
+    #timer {
+      font-size: 60px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Timer</h1>
+
+<input id="input" type="number">
+<button onclick="startTimer()">Start</button>
+
+<div id="timer">00:00:00:00:00:00:00</div>
+
+<script>
+function pad(n) {
+    return String(n).padStart(2, "0");
+}
+
+function startTimer() {
+
+    let tid = parseInt(document.getElementById("input").value);
+
+    let interval = setInterval(() => {
+
+        if (tid <= 0) {
+            clearInterval(interval);
+            return;
+        }
+
+        let temp = tid;
+
+        let seconds = temp % 60;
+        temp = Math.floor(temp / 60);
+
+        let minutes = temp % 60;
+        temp = Math.floor(temp / 60);
+
+        let hours = temp % 24;
+        temp = Math.floor(temp / 24);
+
+        let days = temp % 7;
+        temp = Math.floor(temp / 7);
+
+        let weeks = temp % 4;
+        temp = Math.floor(temp / 4);
+
+        let months = temp % 12;
+        temp = Math.floor(temp / 12);
+
+        let years = temp;
+
+        document.getElementById("timer").innerText =
+            `${pad(years)}:${pad(months)}:${pad(weeks)}:${pad(days)}:${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
+
+        tid--;
+
+    }, 1000);
+}
+</script>
+
+</body>
+</html>
